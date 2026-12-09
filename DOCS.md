@@ -143,7 +143,7 @@ Set `Config.Discord.Enabled = true` and a webhook. Logged: jail, fine, seizure, 
 - Esc closes, Enter confirms; digits only, within `1..max`. Push-to-talk stays usable.
 
 ## Locales
-`en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, plus `cs`, `it`. Same 92 keys in every file. Set the language with `setr rsg:locale "en"`.
+`en` (master), `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`, plus `cs`, `it`. Same 92 keys in every file. Set the language with `setr rsg:locale "en"`.
 
 ## Integration examples
 ```lua

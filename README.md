@@ -18,7 +18,7 @@
 
 **Interaction:** Prompts are automatically created at each law office defined in `Config.LawOfficeLocations`.  
 **Keybind:** Default interaction key = `'J'`.  
-**Locales:** en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru (plus cs, it), loaded via rsg-core (`@rsg-core/shared/locale.lua`). Set language with `setr rsg:locale <code>`.
+**Locales:** en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw (plus cs, it), loaded via rsg-core (`@rsg-core/shared/locale.lua`). Set language with `setr rsg:locale <code>`.
 
 ---
 
@@ -128,7 +128,7 @@ With `rsg-reputation` started, a lawman who jails a player earns the `arrest` ac
 ---
 
 ## 🌍 Locales
-Provided in `locales/`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru` (plus `cs`, `it`).  
+Provided in `locales/`: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw` (plus `cs`, `it`).  
 Fully localized prompts, menus, and notifications.
 
 ---
