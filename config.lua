@@ -15,6 +15,14 @@ Config.Keybind = 'J'
 Config.StorageMaxWeight = 4000000
 Config.StorageMaxSlots = 50
 Config.ArmouryAccessGrade = 1        -- and greater than
+Config.ArmouryItems = {              -- sold at the law office armoury (paid in cash), amount = stock (leave out for unlimited)
+    { name = 'weapon_revolver_cattleman', price = 50.0 },
+    { name = 'weapon_repeater_carbine',   price = 90.0 },
+    { name = 'ammo_box_revolver',         price = 5.0 },
+    { name = 'ammo_box_repeater',         price = 6.0 },
+    { name = 'handcuffs',                 price = 5.0 },
+    { name = 'bandage',                   price = 2.0 },
+}
 Config.EnablePlayerDeathAlerts = false
 Config.EnableNPCDeathAlerts = false
 Config.AlertCooldown = 30000         -- ms between automatic (death) alerts from the same player

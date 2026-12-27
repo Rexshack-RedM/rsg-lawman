@@ -1,4 +1,4 @@
-# rsg-lawman 3.4.0 — Developer Docs
+# rsg-lawman 3.5.0 — Developer Docs
 
 ## Contents
 - [Overview](#overview) · [Files](#files) · [Configuration](#configuration) · [Security model](#security-model)
@@ -7,7 +7,7 @@
 
 ## Overview
 Law enforcement tools for RSG Framework: law office menu (duty, armoury, storage), soft/hard cuffing, escorting, searching, frisk and seize, jailing (hands off to rsg-prison), fines (rsg-society), holding cells, `/911` reports, typed map alerts for on-duty `leo` jobs, optional gunshot alerts, outlaw cooldown, Discord log and an optional rsg-reputation hook.
-Dependencies: `rsg-core`, `rsg-inventory`, `oxmysql`. Optional: `rsg-reputation`, `rsg-prison` (jailing), `rsg-society` (`/fine`), `rsg-shops` (armoury event `rsg-shops:server:openstore`). No ox_lib. No database tables of its own (`AddOutlawStatus` uses `players.outlawstatus` from rsg-core).
+Dependencies: `rsg-core`, `rsg-inventory`, `oxmysql`. Optional: `rsg-reputation`, `rsg-prison` (jailing), `rsg-society` (`/fine`). No ox_lib. No database tables of its own (`AddOutlawStatus` uses `players.outlawstatus` from rsg-core).
 
 A player counts as law when their job **type** is `leo`. Job names are only used to match a law office (`jobaccess`).
 
@@ -29,6 +29,7 @@ A player counts as law when their job **type** is `leo`. Job names are only used
 | `Config.Keybind` | `'J'` | prompt key at law offices |
 | `Config.StorageMaxWeight` / `StorageMaxSlots` | `4000000` / `50` | law storage size |
 | `Config.ArmouryAccessGrade` | `1` | minimum grade level for the armoury |
+| `Config.ArmouryItems` | 6 items | what the armoury sells: `{ name, price, amount? }`, no `amount` = unlimited stock |
 | `Config.EnablePlayerDeathAlerts` | `false` | alert when a player dies |
 | `Config.EnableNPCDeathAlerts` | `false` | alert when an NPC dies near a player |
 | `Config.AlertCooldown` | `30000` | ms between automatic alerts per player |
@@ -72,7 +73,7 @@ Every server event re-validates the caller. Clients only say *what they want*; t
 | Alert (net event) | string only, control characters stripped, 150 chars, one per 4 s, position within 250 of the sender |
 | `sethandcuffstatus`, `setescortstatus` | boolean only, only the caller's own flag |
 
-Not covered here: the armoury event `rsg-shops:server:openstore` can be fired by any client, so the shop resource must check job and grade itself. `rsg-lawman:server:lawmanAlert` can still be spammed with free text by a modified client; resources that raise alerts from the server should use `exports['rsg-lawman']:SendAlert`.
+Not covered here: `rsg-lawman:server:lawmanAlert` can still be spammed with free text by a modified client; resources that raise alerts from the server should use `exports['rsg-lawman']:SendAlert`.
 
 ## Exports
 All server side.
@@ -92,7 +93,7 @@ Server events are reachable from any client and are validated as described above
 | Event | Side | Arguments | Notes |
 |---|---|---|---|
 | `rsg-lawman:client:mainmenu` | client | `jobaccess, name` | opened by the office prompt |
-| `rsg-lawman:client:openarmoury` | client | — | triggers `rsg-shops:server:openstore` |
+| `rsg-lawman:client:openarmoury` | client | — | asks the server to open the armoury (`rsg-lawman:server:openArmoury`) |
 | `rsg-lawman:client:openstorage` | client | — | asks the server to open the storage |
 | `rsg-lawman:client:ToggleDuty` | client | — | local event, triggers `RSGCore:ToggleDuty` |
 | `rsg-lawman:client:jailplayer` | client | `[playerId, time]` | with both: sends to the server; without: asks for minutes via the NUI for the closest player |
@@ -114,6 +115,7 @@ Server events are reachable from any client and are validated as described above
 | `rsg-lawman:server:escortplayer` | server | `playerId` | |
 | `rsg-lawman:server:lawmanAlert` | server | `text, coords, alertType?` | clients may only pick `gunshot` or `death`; anything else becomes `default` |
 | `rsg-lawman:server:storage` | server | — | argument ignored; job read on the server |
+| `rsg-lawman:server:openArmoury` | server | — | opens the armoury shop; job, grade and distance to your own office are checked |
 | `rsg-lawman:server:sethandcuffstatus` | server | `boolean` | own flag only |
 | `rsg-lawman:server:setescortstatus` | server | `boolean` | own flag only |
 
@@ -164,7 +166,7 @@ TriggerClientEvent('rsg-lawman:client:sendtojail', targetSrc, minutes)
 | "Need to be on duty" | `Config.RequireOnDuty`; toggle duty from the law office menu |
 | Search does nothing | target must be restrained; `Config.SearchRequireRestrained`; stand within `Config.SearchDistance` |
 | "Target is too far away" | raise `Config.ActionDistance` / `Config.JailDistance` if players lag |
-| Armoury opens nothing | `rsg-shops` must be started and handle `rsg-shops:server:openstore` |
+| Armoury opens nothing | Stand at your own law office, check `Config.ArmouryAccessGrade` and that the names in `Config.ArmouryItems` exist in rsg-core |
 | Jailed player not teleported | `rsg-prison` must be started |
 
 ## Changelog

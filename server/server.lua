@@ -48,12 +48,12 @@ local function getTarget(src, targetId, maxDistance)
     return Target
 end
 
--- true when the player stands near a law office of their own job
+-- the office's coords when the player stands near a law office of their own job, false otherwise
 local function isAtOwnOffice(src, jobname)
     local coords = GetEntityCoords(GetPlayerPed(src))
     for _, office in ipairs(Config.LawOfficeLocations) do
         if office.jobaccess == jobname and #(coords - office.coords) <= 6.0 then
-            return true
+            return office.coords
         end
     end
     return false
@@ -497,6 +497,30 @@ RegisterNetEvent('rsg-lawman:server:storage', function()
     if not isAtOwnOffice(src, jobname) then return end -- the job comes from the server, never from the client
     local data = { label = locale('sv_storage'), maxweight = Config.StorageMaxWeight, slots = Config.StorageMaxSlots }
     exports['rsg-inventory']:OpenInventory(src, 'lawstorage' .. jobname, data)
+end)
+
+---------------------------------
+-- armoury: one rsg-inventory shop per law office, created when it is first opened
+---------------------------------
+RegisterNetEvent('rsg-lawman:server:openArmoury', function()
+    local src = source
+    local Player = getLawman(src, false)
+    if not Player then return end
+    local job = Player.PlayerData.job
+    if (job.grade and job.grade.level or 0) < Config.ArmouryAccessGrade then
+        notify(src, locale('cl_no_rank'), nil, 'error')
+        return
+    end
+    local coords = isAtOwnOffice(src, job.name)
+    if not coords then
+        notify(src, locale('sv_too_far'), nil, 'error')
+        return
+    end
+    local shop = 'lawarmoury_' .. job.name
+    if not exports['rsg-inventory']:DoesShopExist(shop) then -- also after an rsg-inventory restart
+        exports['rsg-inventory']:CreateShop({ name = shop, label = locale('cl_shop'), coords = coords, items = Config.ArmouryItems })
+    end
+    exports['rsg-inventory']:OpenShop(src, shop)
 end)
 
 ---------------------------------

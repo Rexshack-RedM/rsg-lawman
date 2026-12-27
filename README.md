@@ -1,6 +1,6 @@
 <img width="2948" height="497" alt="rsg_framework" src="https://github.com/user-attachments/assets/638791d8-296d-4817-a596-785325c1b83a" />
 
-# ⭐ rsg-lawman `3.4.0`
+# ⭐ rsg-lawman `3.5.0`
 **Law enforcement and sheriff management system for RedM using RSG Core.**
 
 ![Platform](https://img.shields.io/badge/platform-RedM-darkred)
@@ -52,7 +52,7 @@
 ### 🔫 Storage & Armoury
 - Shared storage locker per law job, only at your own office.
 - `Config.StorageMaxWeight` and `Config.StorageMaxSlots` define stash capacity.
-- `Config.ArmouryAccessGrade` determines minimum grade required for access.
+- The armoury is an `rsg-inventory` shop at each law office. `Config.ArmouryItems` lists what it sells and the prices, `Config.ArmouryAccessGrade` is the minimum grade.
 
 ### 🧩 Configuration Highlights
 | Option | Default | Description |
@@ -123,7 +123,7 @@ With `rsg-reputation` started, a lawman who jails a player earns the `arrest` ac
 
 ## 🔐 Permissions
 - Law actions need a job of type `leo` and, with `Config.RequireOnDuty`, to be on duty. Everything is re-checked on the server (job, duty, distance, arguments).
-- The armoury needs grade ≥ `Config.ArmouryAccessGrade`; the storage needs you to stand at your own office.
+- The armoury needs grade ≥ `Config.ArmouryAccessGrade`; the armoury and the storage need you to stand at your own office.
 
 ---
 

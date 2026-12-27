@@ -3,6 +3,14 @@
 All notable changes to rsg-lawman. Newest first.
 
 
+## 3.5.0
+
+### Added
+- `Config.ArmouryItems`: what the law office armoury sells, with prices. Check the default prices against your economy.
+
+### Fixed
+- The armoury did nothing, because it called a shop resource that no longer exists. It is now an rsg-inventory shop, and the server checks job, grade and distance to your own office.
+
 ## 3.4.0
 
 ### Added

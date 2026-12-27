@@ -151,12 +151,11 @@ end)
 ------------------------------------------
 -- law office armoury
 ------------------------------------------
--- NOTE: the shop resource that owns 'rsg-shops:server:openstore' must verify job / grade itself;
--- a client can trigger that event directly.
+-- the server checks job, grade and distance again before it opens the shop
 RegisterNetEvent('rsg-lawman:client:openarmoury', function()
     local PlayerData = RSGCore.Functions.GetPlayerData()
     if PlayerData.job.type == 'leo' and PlayerData.job.grade.level >= Config.ArmouryAccessGrade then
-        TriggerServerEvent('rsg-shops:server:openstore', 'armoury', 'armoury', locale('cl_shop'))
+        TriggerServerEvent('rsg-lawman:server:openArmoury')
     else
         notify(locale('cl_no_rank'), nil, 'error', 7000)
     end
